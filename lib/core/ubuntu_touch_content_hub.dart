@@ -1207,6 +1207,31 @@ Future<void> setUbuntuTouchEnhancedMode(bool enabled) async {
   print('gastube: enhanced mode enabled=$enabled');
 }
 
+/// True when the person chose to play videos inside the app.
+///
+/// Ubuntu Touch builds hand every video to the system player, which opens
+/// in its own window. This switch, in Settings, turns that handoff off so
+/// mpv plays the video in the app's own player. It is off by default.
+Future<bool> ubuntuTouchPlayInApp() async {
+  if (!UbuntuTouch.enabled) return false;
+  try {
+    final file = await _resumeDirFile('play-in-app');
+    if (!file.existsSync()) return false;
+    return file.readAsStringSync().trim() == '1';
+  } catch (error) {
+    print('gastube: play in app read error=$error');
+    return false;
+  }
+}
+
+/// Remembers [enabled] for [ubuntuTouchPlayInApp].
+Future<void> setUbuntuTouchPlayInApp(bool enabled) async {
+  final file = await _resumeDirFile('play-in-app');
+  await file.parent.create(recursive: true);
+  await file.writeAsString(enabled ? '1\n' : '0\n');
+  print('gastube: play in app enabled=$enabled');
+}
+
 /// Starts the resume helper that ships inside the click.
 ///
 /// Lomiri stops this process group when the system player is in front.

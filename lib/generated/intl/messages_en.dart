@@ -507,6 +507,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "ubuntuTouchEnhancedDescription": MessageLookupByLibrary.simpleMessage(
       "Stops the resume helper this app starts. Turn this on when Prevent app suspension is enabled for GasTube.",
     ),
+    "ubuntuTouchPlayInApp": MessageLookupByLibrary.simpleMessage(
+      "Play videos in the app",
+    ),
+    "ubuntuTouchPlayInAppDescription": MessageLookupByLibrary.simpleMessage(
+      "Plays videos in GasTube's own player instead of opening them in the system media player's separate window.",
+    ),
     "unitedKingdom": MessageLookupByLibrary.simpleMessage("United Kingdom"),
     "unitedStates": MessageLookupByLibrary.simpleMessage("United States"),
     "unknown": MessageLookupByLibrary.simpleMessage("unknown"),

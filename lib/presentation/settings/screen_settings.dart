@@ -34,6 +34,7 @@ class ScreenSettings extends StatelessWidget {
                 VideoSettingsSection(),
                 kHeightBox15,
                 PlaybackSettingsSection(),
+                UbuntuTouchPlayInAppTile(),
                 UbuntuTouchEnhancedModeTile(),
                 kHeightBox15,
                 SponsorBlockSettingsSection(),

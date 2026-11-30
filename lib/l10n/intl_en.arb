@@ -822,6 +822,14 @@
   "@ubuntuTouchEnhancedDescription": {
     "description": "Explains the Ubuntu Touch enhancement switch"
   },
+  "ubuntuTouchPlayInApp": "Play videos in the app",
+  "@ubuntuTouchPlayInApp": {
+    "description": "Ubuntu Touch switch to play videos inside the app instead of the system player"
+  },
+  "ubuntuTouchPlayInAppDescription": "Plays videos in GasTube's own player instead of opening them in the system media player's separate window.",
+  "@ubuntuTouchPlayInAppDescription": {
+    "description": "Explains the Ubuntu Touch play in app switch"
+  },
   "exportChooseFolder": "The file manager is open. Choose where to save {name}.",
   "@exportChooseFolder": {
     "description": "Ubuntu Touch export handed to the file manager",
