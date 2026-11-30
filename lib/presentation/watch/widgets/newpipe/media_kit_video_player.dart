@@ -907,7 +907,11 @@ class _NewPipeMediaKitPlayerState extends State<NewPipeMediaKitPlayer>
   }) async {
     try {
       final dashQuality = _qualityForLabel(config.qualityLabel);
+      // Settings > "Play videos in the app" skips the system player and
+      // lets the in-app mpv player below open the video.
+      final playInApp = UbuntuTouch.enabled && await ubuntuTouchPlayInApp();
       if (UbuntuTouch.enabled &&
+          !playInApp &&
           widget.watchInfo.isLive != true &&
           dashQuality != null &&
           _dashMenuEntry(dashQuality)) {
@@ -920,6 +924,7 @@ class _NewPipeMediaKitPlayerState extends State<NewPipeMediaKitPlayer>
         }
       }
       if (UbuntuTouch.enabled &&
+          !playInApp &&
           config.sourceType == MediaSourceType.progressive &&
           _isHttpPlaybackUrl(config.videoUrl)) {
         final handed = await _openMuxedInSystemPlayer(config.videoUrl!);

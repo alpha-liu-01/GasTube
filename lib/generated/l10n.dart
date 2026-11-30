@@ -2756,6 +2756,27 @@ class S {
     );
   }
 
+  /// `Play videos in the app`
+  String get ubuntuTouchPlayInApp {
+    return Intl.message(
+      'Play videos in the app',
+      name: 'ubuntuTouchPlayInApp',
+      desc:
+          'Ubuntu Touch switch to play videos inside the app instead of the system player',
+      args: [],
+    );
+  }
+
+  /// `Plays videos in GasTube's own player instead of opening them in the system media player's separate window.`
+  String get ubuntuTouchPlayInAppDescription {
+    return Intl.message(
+      'Plays videos in GasTube\'s own player instead of opening them in the system media player\'s separate window.',
+      name: 'ubuntuTouchPlayInAppDescription',
+      desc: 'Explains the Ubuntu Touch play in app switch',
+      args: [],
+    );
+  }
+
   /// `The file manager is open. Choose where to save {name}.`
   String exportChooseFolder(String name) {
     return Intl.message(
