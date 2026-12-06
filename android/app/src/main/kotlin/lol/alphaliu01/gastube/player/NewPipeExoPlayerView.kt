@@ -52,19 +52,42 @@ object NewPipeSharedExoPlayer {
 
         return ExoPlayer.Builder(context.applicationContext)
             .setTrackSelector(trackSelector)
-            .setLoadControl(
-                DefaultLoadControl.Builder()
-                    .setBufferDurationsMs(
-                        8_000,
-                        30_000,
-                        500,
-                        1_500
-                    )
-                    .setPrioritizeTimeOverSizeThresholds(true)
-                    .build()
-            )
+            .setLoadControl(buildLoadControl(context))
             .build()
             .also { player = it }
+    }
+
+    /**
+     * Phones start after 0.5 s of buffered media, which feels instant on a
+     * fast device. TV sticks and low-RAM devices (Fire TV Stick HD) decode and
+     * download more slowly; starting that early makes the first seconds stutter
+     * while the buffer catches up. They wait for a few seconds of media first
+     * and keep a deeper buffer.
+     */
+    private fun buildLoadControl(context: Context): DefaultLoadControl {
+        val builder = DefaultLoadControl.Builder()
+            .setPrioritizeTimeOverSizeThresholds(true)
+        if (isConstrainedDevice(context)) {
+            builder.setBufferDurationsMs(
+                15_000, // min buffer kept while playing
+                45_000, // max buffer
+                3_000,  // buffered before playback starts / after a seek
+                5_000   // buffered before resuming after a stall
+            )
+        } else {
+            builder.setBufferDurationsMs(8_000, 30_000, 500, 1_500)
+        }
+        return builder.build()
+    }
+
+    private fun isConstrainedDevice(context: Context): Boolean {
+        val pm = context.packageManager
+        val uiMode = context.getSystemService(Context.UI_MODE_SERVICE) as? android.app.UiModeManager
+        val isTv = uiMode?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION ||
+            pm.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK) ||
+            pm.hasSystemFeature("amazon.hardware.fire_tv")
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        return isTv || (am?.isLowRamDevice ?: false)
     }
 
     fun cache(context: Context): SimpleCache {
