@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
+
 import 'animation_constants.dart';
 
 /// A widget that provides scale animation on tap with spring physics
@@ -91,6 +93,16 @@ class _ScaleTapState extends State<ScaleTap>
 
   @override
   Widget build(BuildContext context) {
+    // D-pad / remote support: OK activates, menu key acts as long press.
+    return TvFocusable(
+      onActivate: widget.onTap != null && widget.enabled ? _onTap : null,
+      onMenu:
+          widget.onLongPress != null && widget.enabled ? _onLongPress : null,
+      child: _buildGestures(context),
+    );
+  }
+
+  Widget _buildGestures(BuildContext context) {
     return GestureDetector(
       onTapDown: _onTapDown,
       onTapUp: _onTapUp,
@@ -173,6 +185,16 @@ class _ScaleTapSimpleState extends State<ScaleTapSimple> {
 
   @override
   Widget build(BuildContext context) {
+    // D-pad / remote support: OK activates, menu key acts as long press.
+    return TvFocusable(
+      onActivate: widget.onTap != null && widget.enabled ? _onTap : null,
+      onMenu:
+          widget.onLongPress != null && widget.enabled ? _onLongPress : null,
+      child: _buildGestures(context),
+    );
+  }
+
+  Widget _buildGestures(BuildContext context) {
     return GestureDetector(
       onTapDown: _onTapDown,
       onTapUp: _onTapUp,

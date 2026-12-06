@@ -10,6 +10,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/channel/widgets/invidious/video_info_card.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class InvidiousChannelRelatedVideoSection extends StatelessWidget {
   const InvidiousChannelRelatedVideoSection({
@@ -77,7 +78,7 @@ class InvidiousChannelRelatedVideoSection extends StatelessWidget {
             final String videoId = videoInfo.videoId!;
             final String channelId = videoInfo.authorId!;
 
-            return GestureDetector(
+            return TvTap(
               onTap: () {
                 BlocProvider.of<WatchBloc>(context).add(
                     WatchEvent.setSelectedVideoBasicDetails(

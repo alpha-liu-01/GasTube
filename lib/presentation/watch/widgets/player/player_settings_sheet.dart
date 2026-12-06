@@ -4,6 +4,7 @@ import 'package:fluxtube/domain/watch/models/newpipe/newpipe_subtitle.dart';
 import 'package:fluxtube/domain/watch/playback/models/stream_quality_info.dart';
 import 'package:fluxtube/domain/watch/playback/newpipe_stream_helper.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 /// Settings page enum - exported for direct navigation
 enum SettingsPage {
@@ -532,7 +533,7 @@ class _PlayerSettingsSheetState extends State<PlayerSettingsSheet> {
       child: Row(
         children: [
           if (showBackButton)
-            GestureDetector(
+            TvTap(
               onTap: () => setState(() => _currentPage = SettingsPage.main),
               child: const Padding(
                 padding: EdgeInsets.all(4),
@@ -544,7 +545,7 @@ class _PlayerSettingsSheetState extends State<PlayerSettingsSheet> {
               ),
             )
           else
-            GestureDetector(
+            TvTap(
               onTap: () => Navigator.pop(context),
               child: const Padding(
                 padding: EdgeInsets.all(4),

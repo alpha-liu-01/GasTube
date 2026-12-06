@@ -75,24 +75,35 @@ class ThumbnailImage extends StatelessWidget {
   }
 }
 
-/// Returns a memory-capped [CachedNetworkImageProvider] for use inside
-/// [DecorationImage] or [CircleAvatar.backgroundImage].
+/// Returns a memory-capped image provider for use inside [DecorationImage]
+/// or [CircleAvatar.backgroundImage].
 ///
 /// [logicalDiameter] is the widget's side length in logical pixels (dp);
 /// the provider caches at 3× that to cover high-DPR screens.
-CachedNetworkImageProvider cachedAvatarProvider(
+///
+/// The size cap is applied with [ResizeImage], so the engine's native decoder
+/// scales the bitmap while decoding. `CachedNetworkImageProvider(maxWidth:)`
+/// instead re-encodes every file with the pure-Dart `image` package on the UI
+/// isolate, which stalls scrolling for hundreds of milliseconds per avatar on
+/// slow ARM devices such as TV sticks.
+ImageProvider cachedAvatarProvider(
   String url, {
   int logicalDiameter = 40,
 }) {
   final px = (logicalDiameter * 3).clamp(48, 240);
-  return CachedNetworkImageProvider(url, maxWidth: px, maxHeight: px);
+  return ResizeImage(
+    CachedNetworkImageProvider(url),
+    width: px,
+    height: px,
+    policy: ResizeImagePolicy.fit,
+  );
 }
 
 /// Memory-capped provider for thumbnail images used in [DecorationImage].
-CachedNetworkImageProvider cachedThumbnailProvider(
+ImageProvider cachedThumbnailProvider(
   String url, {
   bool small = false,
 }) {
   final w = small ? _kCacheWidthSmall : _kCacheWidthCard;
-  return CachedNetworkImageProvider(url, maxWidth: w);
+  return ResizeImage(CachedNetworkImageProvider(url), width: w);
 }

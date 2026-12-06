@@ -9,6 +9,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/home/home_scroll.dart';
 import 'package:fluxtube/presentation/trending/widgets/newpipe/home_video_info_card_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class NewPipeFeedVideoSection extends StatefulWidget {
   const NewPipeFeedVideoSection({
@@ -75,7 +76,7 @@ class _NewPipeFeedVideoSectionState extends State<NewPipeFeedVideoSection>
         final bool isSubscribed = widget.subscribeState.subscribedChannels
             .where((channel) => channel.id == channelId)
             .isNotEmpty;
-        return GestureDetector(
+        return TvTap(
           key: ValueKey('feed_$videoId'),
           onTap: () {
             BlocProvider.of<WatchBloc>(context).add(

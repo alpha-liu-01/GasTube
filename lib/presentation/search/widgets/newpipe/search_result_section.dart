@@ -17,6 +17,7 @@ import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import 'home_video_info_card_widget.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class NewPipeSearchResultSection extends StatefulWidget {
   const NewPipeSearchResultSection({
@@ -267,7 +268,7 @@ class _NewPipeSearchResultSectionState
 
       final isSubscribed = subscribeState.subscribedChannels
           .any((channel) => channel.id == channelId);
-      return GestureDetector(
+      return TvTap(
         key: ValueKey('video_$videoId'),
         onTap: () {
           BlocProvider.of<WatchBloc>(context).add(
@@ -415,7 +416,7 @@ class _ShortCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return GestureDetector(
+    return TvTap(
       onTap: onTap,
       child: Container(
         width: 120,

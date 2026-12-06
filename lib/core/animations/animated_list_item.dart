@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluxtube/core/tv/device_profile.dart';
 import 'animation_constants.dart';
 
 /// A widget that animates list items with staggered entrance effects
@@ -90,6 +91,13 @@ class _AnimatedListItemState extends State<AnimatedListItem>
       maxDelay: widget.maxStaggerDelay,
     );
 
+    // TV sticks and low-end phones: no staggered fade-in. Every animated
+    // Opacity is an offscreen layer per card, which these GPUs can't afford.
+    if (DeviceProfile.reduceEffects) {
+      _controller.value = 1.0;
+      return;
+    }
+
     Future.delayed(staggerDelay, () {
       if (mounted) {
         _controller.forward();
@@ -105,6 +113,7 @@ class _AnimatedListItemState extends State<AnimatedListItem>
 
   @override
   Widget build(BuildContext context) {
+    if (DeviceProfile.reduceEffects) return widget.child;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -166,6 +175,7 @@ class _AnimatedListItemSimpleState extends State<AnimatedListItemSimple> {
 
   @override
   Widget build(BuildContext context) {
+    if (DeviceProfile.reduceEffects) return widget.child;
     return AnimatedOpacity(
       duration: widget.duration,
       curve: widget.curve,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluxtube/core/tv/device_profile.dart';
 import 'animation_constants.dart';
 
 /// A widget that combines fade and slide animations for smooth transitions
@@ -40,7 +41,7 @@ class _FadeSlideTransitionState extends State<FadeSlideTransition>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: widget.duration,
+      duration: DeviceProfile.reduceEffects ? Duration.zero : widget.duration,
       value: widget.isVisible ? 1.0 : 0.0,
     );
 
@@ -146,7 +147,7 @@ class AnimatedContentSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
-      duration: duration,
+      duration: DeviceProfile.reduceEffects ? Duration.zero : duration,
       switchInCurve: AppAnimations.defaultCurve,
       switchOutCurve: AppAnimations.defaultCurve,
       transitionBuilder: (child, animation) {
@@ -232,6 +233,7 @@ class _FadeSlideInState extends State<FadeSlideIn> {
 
   @override
   Widget build(BuildContext context) {
+    if (DeviceProfile.reduceEffects) return widget.child;
     return AnimatedOpacity(
       duration: widget.duration,
       curve: widget.curve,

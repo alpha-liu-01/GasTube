@@ -31,6 +31,8 @@ import 'package:fluxtube/core/services/mpris_player.dart';
 import 'package:fluxtube/core/services/pulse_unplug.dart';
 import 'package:fluxtube/core/services/log_collector.dart';
 import 'package:fluxtube/core/services/subscription_notifier.dart';
+import 'package:fluxtube/core/tv/device_profile.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 import 'package:fluxtube/core/ubuntu_touch.dart';
 import 'package:fluxtube/core/ubuntu_touch_content_hub.dart';
 import 'package:fluxtube/core/ubuntu_touch_frame_timing.dart';
@@ -96,8 +98,22 @@ void main(List<String> args) async {
     unawaited(ScreenBrightness.instance.setAutoReset(false));
   }
 
-  // Allow up to 200 MB for decoded image bitmaps (default is 100 MB)
-  PaintingBinding.instance.imageCache.maximumSizeBytes = 200 << 20;
+  await DeviceProfile.load();
+  if (DeviceProfile.reduceEffects) {
+    // TV sticks and low-RAM phones (Fire TV Stick HD: 1 GB) get killed by the
+    // low-memory killer with a 200 MB bitmap cache. Keep it small.
+    PaintingBinding.instance.imageCache
+      ..maximumSizeBytes = 48 << 20
+      ..maximumSize = 250;
+  } else {
+    // Allow up to 200 MB for decoded image bitmaps (default is 100 MB)
+    PaintingBinding.instance.imageCache.maximumSizeBytes = 200 << 20;
+  }
+  if (DeviceProfile.isTv) {
+    // No touch screen: always show where the D-pad focus is.
+    FocusManager.instance.highlightStrategy =
+        FocusHighlightStrategy.alwaysTraditional;
+  }
 
   Bloc.observer = AppBlocObserver();
   await SettingImpl.initializeDB();
@@ -232,6 +248,23 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     );
   }
 
+  /// A focus tint you can see from the sofa. Material's default focus colour
+  /// is a 12 % overlay that disappears on a TV.
+  ThemeData _tvTheme(ThemeData theme) {
+    if (!DeviceProfile.isTv) return theme;
+    final focus = theme.colorScheme.primary.withValues(alpha: 0.45);
+    return theme.copyWith(
+      focusColor: theme.colorScheme.primary.withValues(alpha: 0.35),
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(
+          overlayColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.focused) ? focus : null,
+          ),
+        ).merge(theme.iconButtonTheme.style),
+      ),
+    );
+  }
+
   ThemeMode _themeModeFor(String themeMode) {
     switch (themeMode) {
       case 'dark':
@@ -281,12 +314,13 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 }
                 return MaterialApp.router(
                   title: AppInfo.myApp.name,
-                  theme: AppTheme.dynamicTheme(lightDynamic ??
-                      ColorScheme.fromSeed(seedColor: Colors.blue)),
-                  darkTheme: AppTheme.dynamicTheme(
-                      darkDynamic ?? const ColorScheme.dark()),
+                  theme: _tvTheme(AppTheme.dynamicTheme(lightDynamic ??
+                      ColorScheme.fromSeed(seedColor: Colors.blue))),
+                  darkTheme: _tvTheme(AppTheme.dynamicTheme(
+                      darkDynamic ?? const ColorScheme.dark())),
                   themeMode: _themeModeFor(mode),
                   debugShowCheckedModeBanner: false,
+                  shortcuts: tvShortcuts,
                   routerConfig: router,
                   localizationsDelegates: const [
                     GlobalMaterialLocalizations.delegate,
@@ -307,10 +341,12 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           final isOled = mode == 'oled';
           return MaterialApp.router(
             title: AppInfo.myApp.name,
-            theme: AppTheme.lightTheme,
-            darkTheme: isOled ? AppTheme.oledTheme : AppTheme.darkTheme,
+            theme: _tvTheme(AppTheme.lightTheme),
+            darkTheme:
+                _tvTheme(isOled ? AppTheme.oledTheme : AppTheme.darkTheme),
             themeMode: _themeModeFor(mode),
             debugShowCheckedModeBanner: false,
+            shortcuts: tvShortcuts,
             routerConfig: router,
             localizationsDelegates: const [
               GlobalMaterialLocalizations.delegate,

@@ -7,6 +7,7 @@ import 'package:fluxtube/domain/watch/models/explode/explode_watch.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/widgets/common_video_description_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class ExplodeChannelInfoSection extends StatelessWidget {
   const ExplodeChannelInfoSection({
@@ -29,7 +30,7 @@ class ExplodeChannelInfoSection extends StatelessWidget {
           final String channelId = watchInfo.channelId;
           final bool isSubscribed = subscribeState.channelInfo?.id == channelId;
 
-          return GestureDetector(
+          return TvTap(
             onTap: () {
               // Enable PiP mode when navigating away from watch screen
               final settingsState = context.read<SettingsBloc>().state;

@@ -7,6 +7,7 @@ import 'package:fluxtube/domain/subscribes/models/subscribe.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/widgets/common_video_description_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class ChannelWidget extends StatelessWidget {
   const ChannelWidget({
@@ -37,7 +38,7 @@ class ChannelWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return TvTap(
       onTap: () => !isTapEnabled
           ? null
           : context.goNamed('channel', pathParameters: {

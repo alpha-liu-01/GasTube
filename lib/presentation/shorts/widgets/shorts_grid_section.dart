@@ -5,6 +5,7 @@ import 'package:fluxtube/core/colors.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 /// A horizontal scrollable section showing shorts with a heading
 class ShortsGridSection extends StatelessWidget {
@@ -141,7 +142,7 @@ class _ShortCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return GestureDetector(
+    return TvTap(
       onTap: onTap,
       child: Container(
         width: 120,
@@ -327,7 +328,7 @@ class _ShortGridItem extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return GestureDetector(
+    return TvTap(
       onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),

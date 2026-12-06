@@ -9,6 +9,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/home/home_scroll.dart';
 import 'package:fluxtube/presentation/trending/widgets/invidious/home_video_info_card_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class InvidiousTrendingVideosSection extends StatefulWidget {
   const InvidiousTrendingVideosSection({
@@ -81,7 +82,7 @@ class _InvidiousTrendingVideosSectionState
 
             final bool isSubscribed = subscribeState.subscribedChannels
                 .any((channel) => channel.id == channelId);
-            return GestureDetector(
+            return TvTap(
               key: ValueKey('trending_$videoId'),
               onTap: () {
                 BlocProvider.of<WatchBloc>(context).add(

@@ -12,6 +12,7 @@ import 'package:fluxtube/presentation/home/home_scroll.dart';
 import 'package:fluxtube/presentation/trending/widgets/newpipe/home_video_info_card_widget.dart';
 import 'package:fluxtube/widgets/card_row.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class NewPipeTrendingVideosSection extends StatefulWidget {
   const NewPipeTrendingVideosSection({
@@ -186,7 +187,7 @@ class _NewPipeTrendingVideosSectionState
 
     final bool isSubscribed = subscribeState.subscribedChannels
         .any((channel) => channel.id == channelId);
-    return GestureDetector(
+    return TvTap(
       key: ValueKey('trending_$videoId'),
       onTap: () {
         BlocProvider.of<WatchBloc>(context).add(

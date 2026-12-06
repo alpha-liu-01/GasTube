@@ -6,6 +6,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/settings/utils/launch_url.dart';
 
 import '../widgets/widgets.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class ScreenTranslators extends StatelessWidget {
   const ScreenTranslators({super.key});
@@ -21,7 +22,7 @@ class ScreenTranslators extends StatelessWidget {
           child: ListView.separated(
               itemBuilder: (context, index) => Padding(
                     padding: const EdgeInsets.only(left: 20, top: 5),
-                    child: GestureDetector(
+                    child: TvTap(
                       onTap: () =>
                           urlLaunch(AppInfo.translatorsInfos[index].url),
                       child: Row(

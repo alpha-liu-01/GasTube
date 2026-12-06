@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluxtube/domain/watch/playback/models/generic_subtitle.dart';
 import 'package:fluxtube/domain/watch/playback/models/generic_quality_info.dart';
 import 'package:fluxtube/domain/watch/playback/models/generic_audio_track.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 /// Settings page enum for generic player
 enum GenericSettingsPage {
@@ -347,7 +348,7 @@ class _GenericPlayerSettingsSheetState extends State<GenericPlayerSettingsSheet>
       child: Row(
         children: [
           if (showBackButton)
-            GestureDetector(
+            TvTap(
               onTap: () => setState(() => _currentPage = GenericSettingsPage.main),
               child: const Padding(
                 padding: EdgeInsets.all(4),
@@ -359,7 +360,7 @@ class _GenericPlayerSettingsSheetState extends State<GenericPlayerSettingsSheet>
               ),
             )
           else
-            GestureDetector(
+            TvTap(
               onTap: () => Navigator.pop(context),
               child: const Padding(
                 padding: EdgeInsets.all(4),

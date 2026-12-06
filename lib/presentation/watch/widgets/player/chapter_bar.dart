@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluxtube/domain/watch/models/video_chapter.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class ChapterBar extends StatelessWidget {
   const ChapterBar({
@@ -38,7 +39,7 @@ class ChapterBar extends StatelessWidget {
                   MediaQuery.of(context).size.width)
               .clamp(60.0, 200.0);
 
-          return GestureDetector(
+          return TvTap(
             onTap: () => onChapterTap?.call(chapter.startSeconds),
             child: Container(
               width: width,

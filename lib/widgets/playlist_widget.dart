@@ -3,6 +3,7 @@ import 'package:fluxtube/widgets/thumbnail_image.dart';
 import 'package:fluxtube/core/colors.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:intl/intl.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class PlaylistWidget extends StatelessWidget {
   const PlaylistWidget({
@@ -34,7 +35,7 @@ class PlaylistWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
-    return GestureDetector(
+    return TvTap(
       onTap: onTap,
       child: Padding(
         padding: EdgeInsets.only(
@@ -223,7 +224,7 @@ class CompactPlaylistWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return TvTap(
       onTap: onTap,
       child: SizedBox(
         width: 200,
