@@ -214,7 +214,9 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
   Future<void> _initPip() async {
     if (!Platform.isAndroid || widget.isFullscreen) return;
     await _pipService.setAspectRatio(16, 9);
-    await _pipService.enableAutoPip(widget.isAutoPipEnabled);
+    // No system picture-in-picture on TV: Home should leave the app.
+    await _pipService.enableAutoPip(
+        widget.isAutoPipEnabled && !DeviceProfile.isTv);
     await _pipService.setVideoPlaying(_isPlaying);
     await _updatePipSourceRect();
   }

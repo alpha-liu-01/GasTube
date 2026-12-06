@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dismissible_page/dismissible_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +22,7 @@ import 'package:fluxtube/widgets/widgets.dart';
 
 import 'widgets/explode/related_video_section.dart';
 import 'package:fluxtube/core/tv/tv_focus.dart';
+import 'package:fluxtube/core/tv/device_profile.dart';
 
 class ExplodeScreenWatch extends StatefulWidget {
   const ExplodeScreenWatch({
@@ -301,6 +304,14 @@ class _ExplodeScreenWatchState extends State<ExplodeScreenWatch>
                   child: PopScope(
                     canPop: true,
                     onPopInvokedWithResult: (didPop, _) {
+                      // TV remote: Back ends playback. A mini player that keeps
+                      // running is hard to reach and close with a D-pad.
+                      if (DeviceProfile.isTv) {
+                        unawaited(GlobalPlayerController().stopAndClear());
+                        BlocProvider.of<WatchBloc>(context)
+                            .add(WatchEvent.togglePip(value: false));
+                        return;
+                      }
                       if (!settingsState.isPipDisabled) {
                         GlobalPlayerController().enterPipMode();
                         BlocProvider.of<WatchBloc>(context)

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -26,6 +27,7 @@ import 'widgets/newpipe/like_section.dart';
 import 'widgets/newpipe/related_video_section.dart';
 import 'widgets/newpipe/subscribe_section.dart';
 import 'package:fluxtube/core/tv/tv_focus.dart';
+import 'package:fluxtube/core/tv/device_profile.dart';
 
 class NewPipeScreenWatch extends StatefulWidget {
   const NewPipeScreenWatch({
@@ -344,6 +346,14 @@ class _NewPipeScreenWatchState extends State<NewPipeScreenWatch>
                       child: PopScope(
                         canPop: true,
                         onPopInvokedWithResult: (didPop, _) {
+                          // TV remote: Back ends playback. A mini player that keeps
+                          // running is hard to reach and close with a D-pad.
+                          if (didPop && DeviceProfile.isTv) {
+                            unawaited(GlobalPlayerController().stopAndClear());
+                            BlocProvider.of<WatchBloc>(context)
+                                .add(WatchEvent.togglePip(value: false));
+                            return;
+                          }
                           if (didPop && !settingsState.isPipDisabled) {
                             GlobalPlayerController().enterPipMode();
                             BlocProvider.of<WatchBloc>(context)
