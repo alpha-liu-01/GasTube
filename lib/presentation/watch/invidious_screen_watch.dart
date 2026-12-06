@@ -19,6 +19,7 @@ import 'widgets/invidious/related_video_section.dart';
 import 'widgets/invidious/subscribe_section.dart';
 import 'widgets/invidious_media_kit_player.dart';
 import 'widgets/player_error_widget.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class InvidiousScreenWatch extends StatefulWidget {
   const InvidiousScreenWatch({
@@ -445,7 +446,7 @@ class _InvidiousScreenWatchState extends State<InvidiousScreenWatch>
                                                     : CupertinoIcons
                                                         .chevron_down,
                                               )
-                                            : GestureDetector(
+                                            : TvTap(
                                                 onTap: () =>
                                                     BlocProvider.of<WatchBloc>(
                                                             context)

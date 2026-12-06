@@ -16,6 +16,7 @@ import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
 import 'package:fluxtube/widgets/card_row.dart';
 import 'package:fluxtube/widgets/shimmers/shimmer_home_video_card.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 /// Personalized home feed with mixed content (videos and shorts)
 class PersonalizedFeedSection extends StatefulWidget {
@@ -260,7 +261,7 @@ class _PersonalizedFeedSectionState extends State<PersonalizedFeedSection>
         final isSubscribed = subscribeState.subscribedChannels
             .any((channel) => channel.id == channelId);
 
-        return GestureDetector(
+        return TvTap(
           key: ValueKey('personalized_$videoId'),
           onTap: () {
             context.read<WatchBloc>().add(
@@ -436,7 +437,7 @@ class _ShortCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return GestureDetector(
+    return TvTap(
       onTap: onTap,
       child: Container(
         width: 120,

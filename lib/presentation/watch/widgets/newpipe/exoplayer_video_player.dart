@@ -18,6 +18,7 @@ import 'package:fluxtube/domain/watch/models/newpipe/newpipe_watch_resp.dart';
 import 'package:fluxtube/domain/watch/playback/models/playback_configuration.dart';
 import 'package:fluxtube/domain/watch/playback/models/stream_quality_info.dart';
 import 'package:fluxtube/core/settings.dart';
+import 'package:fluxtube/core/tv/device_profile.dart';
 import 'package:fluxtube/domain/watch/playback/newpipe_playback_resolver.dart';
 import 'package:fluxtube/domain/watch/playback/newpipe_stream_helper.dart';
 import 'package:fluxtube/core/player/global_player_controller.dart';
@@ -116,6 +117,10 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
   DateTime _lastNotificationStateUpdate =
       DateTime.fromMillisecondsSinceEpoch(0);
 
+  /// D-pad / remote focus for the player surface and its play button.
+  final FocusNode _remoteFocus = FocusNode(debugLabel: 'NewPipeExoPlayer');
+  final FocusNode _playButtonFocus = FocusNode(debugLabel: 'ExoPlayPause');
+
   @override
   void initState() {
     super.initState();
@@ -173,6 +178,8 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
 
   @override
   void dispose() {
+    _remoteFocus.dispose();
+    _playButtonFocus.dispose();
     _historyTimer?.cancel();
     _hideTimer?.cancel();
     _sleepTimer?.cancel();
@@ -441,10 +448,80 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
     _hideTimer?.cancel();
     if (!_isPlaying || !_showControls) return;
     _hideTimer = Timer(const Duration(seconds: 3), () {
-      if (mounted && _isPlaying) {
-        setState(() => _showControls = false);
+      if (!mounted || !_isPlaying) return;
+      // Keep the overlay while the remote is moving through its buttons.
+      final focusInControls =
+          _remoteFocus.hasFocus && !_remoteFocus.hasPrimaryFocus;
+      if (focusInControls) {
+        _startHideTimer();
+        return;
       }
+      setState(() => _showControls = false);
     });
+  }
+
+  void _revealControls() {
+    if (!_showControls) setState(() => _showControls = true);
+    _startHideTimer();
+  }
+
+  /// Fire TV / Android TV remote and keyboard control while the player itself
+  /// has focus. Arrow keys inside the visible overlay keep their normal
+  /// focus-traversal meaning.
+  KeyEventResult _handleRemoteKey(FocusNode node, KeyEvent event) {
+    if (!node.hasPrimaryFocus) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    final isRepeat = event is KeyRepeatEvent;
+
+    if (key == LogicalKeyboardKey.select ||
+        key == LogicalKeyboardKey.enter ||
+        key == LogicalKeyboardKey.numpadEnter ||
+        key == LogicalKeyboardKey.space ||
+        key == LogicalKeyboardKey.gameButtonA ||
+        key == LogicalKeyboardKey.mediaPlayPause) {
+      if (!isRepeat) unawaited(_togglePlay());
+      _revealControls();
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.mediaPlay) {
+      if (!_isPlaying) unawaited(_togglePlay());
+      _revealControls();
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.mediaPause) {
+      if (_isPlaying) unawaited(_togglePlay());
+      _revealControls();
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.arrowLeft ||
+        key == LogicalKeyboardKey.mediaRewind) {
+      unawaited(_skipBy(-widget.skipInterval));
+      _revealControls();
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.arrowRight ||
+        key == LogicalKeyboardKey.mediaFastForward) {
+      unawaited(_skipBy(widget.skipInterval));
+      _revealControls();
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.contextMenu) {
+      _openSettings();
+      return KeyEventResult.handled;
+    }
+    if ((key == LogicalKeyboardKey.arrowUp ||
+            key == LogicalKeyboardKey.arrowDown) &&
+        _showControls) {
+      // Step into the overlay. With the overlay hidden, up/down leave the
+      // player so the remote can reach the description and related videos.
+      _playButtonFocus.requestFocus();
+      _startHideTimer();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
   }
 
   Future<void> _togglePlay() async {
@@ -928,14 +1005,18 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
       return _errorBox('No playable stream was found');
     }
 
-    final player = Stack(
+    final playerStack = Stack(
       fit: StackFit.expand,
       children: [
-        AndroidView(
-          viewType: 'fluxtube/newpipe_exoplayer',
-          onPlatformViewCreated: _onPlatformViewCreated,
-          creationParams: _sourceParams(startPositionMs: _positionMs),
-          creationParamsCodec: const StandardMessageCodec(),
+        // The native view must never take focus: once Android focus moves
+        // into it, D-pad events stop reaching Flutter and the remote "dies".
+        ExcludeFocus(
+          child: AndroidView(
+            viewType: 'fluxtube/newpipe_exoplayer',
+            onPlatformViewCreated: _onPlatformViewCreated,
+            creationParams: _sourceParams(startPositionMs: _positionMs),
+            creationParamsCodec: const StandardMessageCodec(),
+          ),
         ),
         _buildGestureLayer(),
         if (_currentCaptionText != null && _currentCaptionText!.isNotEmpty)
@@ -948,6 +1029,13 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
         if (_isBuffering) const Center(child: CircularProgressIndicator()),
         if (_errorMessage != null) _errorBox(_errorMessage!),
       ],
+    );
+
+    final player = Focus(
+      focusNode: _remoteFocus,
+      autofocus: DeviceProfile.isTv,
+      onKeyEvent: _handleRemoteKey,
+      child: playerStack,
     );
 
     if (widget.isFullscreen) {
@@ -1051,6 +1139,7 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
             _buildTopBar(),
             const Spacer(),
             IconButton(
+              focusNode: _playButtonFocus,
               iconSize: 56,
               color: Colors.white,
               onPressed: _togglePlay,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluxtube/application/search/search_bloc.dart';
 import 'package:fluxtube/core/constants.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class InvidiousSearchSuggestionSection extends StatelessWidget {
   const InvidiousSearchSuggestionSection({
@@ -39,7 +40,7 @@ class InvidiousSearchSuggestionSection extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  GestureDetector(
+                  TvTap(
                     onTap: () {
                       _textEditingController.text = suggestion;
                       _textEditingController.selection = TextSelection.fromPosition(

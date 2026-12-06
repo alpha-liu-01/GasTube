@@ -1,6 +1,9 @@
 package lol.alphaliu01.gastube
 
+import android.app.ActivityManager
 import android.app.PictureInPictureParams
+import android.app.UiModeManager
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Rect
 import android.os.Build
@@ -23,6 +26,7 @@ class MainActivity: AudioServiceFragmentActivity() {
         private const val MUXER_CHANNEL = "com.fazilvk.fluxtube/muxer"
         private const val CAST_CHANNEL = "com.fazilvk.fluxtube/cast"
         private const val CAST_EVENT_CHANNEL = "com.fazilvk.fluxtube/cast_events"
+        private const val DEVICE_CHANNEL = "lol.alphaliu01.gastube/device"
     }
 
     private var newPipeHandler: NewPipeMethodHandler? = null
@@ -68,6 +72,16 @@ class MainActivity: AudioServiceFragmentActivity() {
             .setMethodCallHandler(castHandler)
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, CAST_EVENT_CHANNEL)
             .setStreamHandler(castHandler)
+
+        // Device profile: TV (D-pad remote) and low-RAM detection
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, DEVICE_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                if (call.method == "getProfile") {
+                    result.success(deviceProfile())
+                } else {
+                    result.notImplemented()
+                }
+            }
 
         // Register PiP method channel
         pipChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, PIP_CHANNEL)
@@ -187,6 +201,26 @@ class MainActivity: AudioServiceFragmentActivity() {
         }
 
         return builder.build()
+    }
+
+    private fun deviceProfile(): Map<String, Any> {
+        val uiModeManager = getSystemService(UI_MODE_SERVICE) as? UiModeManager
+        val pm = packageManager
+        val isTv = uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+            pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
+            pm.hasSystemFeature("amazon.hardware.fire_tv")
+        val activityManager = getSystemService(ACTIVITY_SERVICE) as? ActivityManager
+        val memoryInfo = ActivityManager.MemoryInfo()
+        activityManager?.getMemoryInfo(memoryInfo)
+        val totalMemMb = memoryInfo.totalMem / (1024L * 1024L)
+        val isLowRam = (activityManager?.isLowRamDevice ?: false) ||
+            (totalMemMb in 1L until 2560L)
+        return mapOf(
+            "isTv" to isTv,
+            "isLowRam" to isLowRam,
+            "totalMemMb" to totalMemMb,
+            "memoryClass" to (activityManager?.memoryClass ?: 0)
+        )
     }
 
     override fun onUserLeaveHint() {

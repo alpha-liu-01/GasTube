@@ -6,6 +6,7 @@ import 'package:fluxtube/domain/search/models/invidious/invidious_search_resp.da
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 // if trending or search *videos*, this will return (bcz of common values)
 class InvidiousSearchVideoInfoCardWidget extends StatelessWidget {
@@ -77,7 +78,7 @@ class InvidiousSearchVideoInfoCardWidget extends StatelessWidget {
 
                 // * channel info row
                 subscribeRowVisible
-                    ? GestureDetector(
+                    ? TvTap(
                         onTap: () =>
                             context.goNamed('channel', pathParameters: {
                           'channelId': channelId

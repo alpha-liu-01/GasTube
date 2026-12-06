@@ -235,13 +235,15 @@ class _SystemPipExoPlayerView extends StatelessWidget {
       child: Center(
         child: AspectRatio(
           aspectRatio: 16 / 9,
-          child: AndroidView(
-            viewType: 'fluxtube/newpipe_exoplayer',
-            creationParams: {
-              'attachOnly': true,
-              'fitMode': 'contain',
-            },
-            creationParamsCodec: StandardMessageCodec(),
+          child: ExcludeFocus(
+            child: AndroidView(
+              viewType: 'fluxtube/newpipe_exoplayer',
+              creationParams: {
+                'attachOnly': true,
+                'fitMode': 'contain',
+              },
+              creationParamsCodec: StandardMessageCodec(),
+            ),
           ),
         ),
       ),

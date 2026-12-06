@@ -119,14 +119,16 @@ class _PipVideoWidgetState extends State<PipVideoWidget> {
                   if (Platform.isAndroid && _globalPlayer.hasNativeExoPlayer)
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: AndroidView(
-                        viewType: 'fluxtube/newpipe_exoplayer',
-                        onPlatformViewCreated: _onNativeViewCreated,
-                        creationParams: const {
-                          'attachOnly': true,
-                          'fitMode': 'cover',
-                        },
-                        creationParamsCodec: const StandardMessageCodec(),
+                      child: ExcludeFocus(
+                        child: AndroidView(
+                          viewType: 'fluxtube/newpipe_exoplayer',
+                          onPlatformViewCreated: _onNativeViewCreated,
+                          creationParams: const {
+                            'attachOnly': true,
+                            'fitMode': 'cover',
+                          },
+                          creationParamsCodec: const StandardMessageCodec(),
+                        ),
                       ),
                     )
                   else if (_globalPlayer.systemPlayerHandoffFor(widget.videoId))

@@ -10,6 +10,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/search/widgets/widgets.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class InvidiousSearcheResultSection extends StatefulWidget {
   const InvidiousSearcheResultSection({
@@ -120,7 +121,7 @@ class _InvidiousSearcheResultSectionState
 
                 final bool isSubscribed = subscribeState.subscribedChannels
                     .any((channel) => channel.id == channelId);
-                return GestureDetector(
+                return TvTap(
                   key: ValueKey('video_$videoId'),
                   onTap: () {
                     BlocProvider.of<WatchBloc>(context).add(

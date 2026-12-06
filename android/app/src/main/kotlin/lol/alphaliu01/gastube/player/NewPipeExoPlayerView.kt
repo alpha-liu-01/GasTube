@@ -199,6 +199,12 @@ class NewPipeExoPlayerView(
         keepScreenOn = this@NewPipeExoPlayerView.player.isPlaying
         resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
         setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+        // Controls are drawn in Flutter. If this view took Android focus, the
+        // TV remote's D-pad events would be swallowed here instead of
+        // reaching the Flutter UI.
+        isFocusable = false
+        isFocusableInTouchMode = false
+        descendantFocusability = android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS
     }
 
     private var sourceType = ""

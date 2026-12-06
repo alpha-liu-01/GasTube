@@ -13,6 +13,7 @@ import 'package:fluxtube/domain/watch/models/piped/video/related_stream.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class RelatedVideoSection extends StatelessWidget {
   const RelatedVideoSection({
@@ -220,7 +221,7 @@ class _ShortThumbnailCard extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return GestureDetector(
+    return TvTap(
       onTap: onTap,
       child: Container(
         width: 110,

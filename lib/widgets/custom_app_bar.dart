@@ -5,6 +5,7 @@ import 'package:fluxtube/presentation/home/widgets/circular_icon.dart';
 import 'package:fluxtube/presentation/search/screen_search.dart';
 
 import '../../../core/colors.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({
@@ -50,7 +51,7 @@ class CustomAppBar extends StatelessWidget {
       ),
       actions: _isSearchVisible
           ? [
-              GestureDetector(
+              TvTap(
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (context) => const ScreenSearch(),
                 )),

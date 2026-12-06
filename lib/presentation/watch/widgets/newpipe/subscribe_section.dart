@@ -7,6 +7,7 @@ import 'package:fluxtube/domain/watch/models/newpipe/newpipe_watch_resp.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/widgets/common_video_description_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class NewPipeChannelInfoSection extends StatelessWidget {
   const NewPipeChannelInfoSection({
@@ -35,7 +36,7 @@ class NewPipeChannelInfoSection extends StatelessWidget {
 
           final bool isSubscribed = subscribeState.channelInfo?.id == channelId;
 
-          return GestureDetector(
+          return TvTap(
             onTap: () {
               // Enable PiP mode when navigating away from watch screen
               final settingsState = context.read<SettingsBloc>().state;

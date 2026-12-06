@@ -10,6 +10,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class ChannelTabContent extends StatefulWidget {
   const ChannelTabContent({
@@ -155,7 +156,7 @@ class _ChannelTabContentState extends State<ChannelTabContent>
           }
         }
 
-        return GestureDetector(
+        return TvTap(
           onTap: () => _onShortTap(context, content, index),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8),

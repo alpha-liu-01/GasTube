@@ -13,6 +13,7 @@ import 'package:fluxtube/presentation/channel/widgets/newpipe/newpipe_channel_vi
 import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 /// Widget to display NewPipe channel tab content (shorts/playlists)
 class NewPipeChannelTabContent extends StatefulWidget {
@@ -275,7 +276,7 @@ class _NewPipeChannelTabContentState extends State<NewPipeChannelTabContent> {
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
                     final item = content[index];
-                    return GestureDetector(
+                    return TvTap(
                       onTap: () => _onShortTap(context, content, index),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),

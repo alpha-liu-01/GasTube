@@ -25,6 +25,7 @@ import 'widgets/newpipe/description_section.dart';
 import 'widgets/newpipe/like_section.dart';
 import 'widgets/newpipe/related_video_section.dart';
 import 'widgets/newpipe/subscribe_section.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class NewPipeScreenWatch extends StatefulWidget {
   const NewPipeScreenWatch({
@@ -557,7 +558,7 @@ class _NewPipeScreenWatchState extends State<NewPipeScreenWatch>
                       ? CupertinoIcons.chevron_up
                       : CupertinoIcons.chevron_down,
                 )
-              : GestureDetector(
+              : TvTap(
                   onTap: () => BlocProvider.of<WatchBloc>(context)
                       .add(WatchEvent.tapDescription()),
                   child: CaptionRowWidget(

@@ -16,6 +16,7 @@ import 'widgets/piped_media_kit_player.dart';
 import 'widgets/player_error_widget.dart';
 import 'widgets/sections/sections.dart';
 import 'widgets/widgets.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class PipedScreenWatch extends StatefulWidget {
   const PipedScreenWatch({
@@ -436,7 +437,7 @@ class _PipedScreenWatchState extends State<PipedScreenWatch>
                                                     : CupertinoIcons
                                                         .chevron_down,
                                               )
-                                            : GestureDetector(
+                                            : TvTap(
                                                 onTap: () =>
                                                     BlocProvider.of<WatchBloc>(
                                                             context)

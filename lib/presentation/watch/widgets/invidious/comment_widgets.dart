@@ -15,6 +15,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/widgets/indicator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class InvidiousCommentSection extends StatefulWidget {
   const InvidiousCommentSection({
@@ -437,7 +438,7 @@ class _ModernCommentCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Avatar
-                GestureDetector(
+                TvTap(
                   onTap: onProfileTap,
                   child: Container(
                     decoration: BoxDecoration(
@@ -548,7 +549,7 @@ class _ModernCommentCard extends StatelessWidget {
                 // Reply button
                 if (onReplyTap != null) ...[
                   const SizedBox(width: 12),
-                  GestureDetector(
+                  TvTap(
                     onTap: onReplyTap,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -673,7 +674,7 @@ class _CommentTextState extends State<_CommentText> {
           overflow: _isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
         ),
         if (_shouldShowReadMore())
-          GestureDetector(
+          TvTap(
             onTap: () => setState(() => _isExpanded = !_isExpanded),
             child: Padding(
               padding: const EdgeInsets.only(top: 6),

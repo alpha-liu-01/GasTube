@@ -10,6 +10,7 @@ import '../../../core/di/injectable.dart';
 import '../../../core/enums.dart';
 import '../../search/screen_search.dart';
 import 'circular_icon.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class HomeAppBar extends StatelessWidget {
   const HomeAppBar({
@@ -49,7 +50,7 @@ class HomeAppBar extends StatelessWidget {
         Tooltip(
           message:
               MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
-          child: GestureDetector(
+          child: TvTap(
             onTap: () => _refreshHome(context),
             child: const CircularIcon(
               icon: Icons.refresh,
@@ -57,7 +58,7 @@ class HomeAppBar extends StatelessWidget {
           ),
         ),
         kWidthBox15,
-        GestureDetector(
+        TvTap(
           onTap: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (context) => BlocProvider(
               create: (_) => getIt<SearchBloc>(),

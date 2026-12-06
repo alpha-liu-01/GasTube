@@ -19,6 +19,7 @@ import 'package:fluxtube/presentation/watch/widgets/player_error_widget.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 
 import 'widgets/explode/related_video_section.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 class ExplodeScreenWatch extends StatefulWidget {
   const ExplodeScreenWatch({
@@ -429,7 +430,7 @@ class _ExplodeScreenWatchState extends State<ExplodeScreenWatch>
                                                     : CupertinoIcons
                                                         .chevron_down,
                                               )
-                                            : GestureDetector(
+                                            : TvTap(
                                                 onTap: () =>
                                                     BlocProvider.of<WatchBloc>(
                                                             context)

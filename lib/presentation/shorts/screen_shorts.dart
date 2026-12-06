@@ -31,6 +31,7 @@ import 'package:media_kit_video/media_kit_video.dart';
 import 'package:rich_readmore/rich_readmore.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:simple_html_css/simple_html_css.dart';
+import 'package:fluxtube/core/tv/tv_focus.dart';
 
 // Generic short item model to work with all services
 class ShortItem {
@@ -448,7 +449,7 @@ class _ScreenShortsState extends State<ScreenShorts> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  TvTap(
                     onTap: () => Navigator.pop(context),
                     child: const Padding(
                       padding: EdgeInsets.all(4),
@@ -598,7 +599,7 @@ class _ShortVideoPage extends StatelessWidget {
       children: [
         // Video or thumbnail
         if (controller.isInitialized && isActive)
-          GestureDetector(
+          TvTap(
             onTap: () => controller.togglePlayPause(),
             child: Video(
               controller: controller.videoController!,
@@ -723,7 +724,7 @@ class _ShortVideoPage extends StatelessWidget {
           Positioned(
             top: 100,
             right: 12,
-            child: GestureDetector(
+            child: TvTap(
               onTap: onQualityTap,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -819,7 +820,7 @@ class _ShortVideoPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Channel info
-              GestureDetector(
+              TvTap(
                 onTap: onChannelTap,
                 child: Row(
                   children: [
@@ -1042,7 +1043,7 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return TvTap(
       onTap: onTap,
       child: Column(
         children: [
